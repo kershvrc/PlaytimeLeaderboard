@@ -11,7 +11,8 @@
                        "UdonSharp.Runtime",
                        "UdonSharp.Editor",
                        "Unity.TextMeshPro",
-                       "VRC.Udon.Serialization.OdinSerializer"
+                       "VRC.Udon.Serialization.OdinSerializer",
+                       "VRC.Udon.Editor"
                    ],
     "includePlatforms":  [
                              "Editor"
