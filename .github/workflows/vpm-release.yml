@@ -1,0 +1,70 @@
+name: Build VPM Package Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - ".github/workflows/vpm-release.yml"
+      - "*.diff"
+      - "dist/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify package.json and extract version
+        id: pkg
+        shell: bash
+        run: |
+          if [ ! -f "package.json" ]; then
+            echo "package.json not found in repository root; skipping release."
+            echo "has_pkg=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "has_pkg=true" >> "$GITHUB_OUTPUT"
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if [ -z "$PKG_NAME" ] || [ -z "$PKG_VERSION" ]; then
+            echo "Missing name or version in package.json"
+            exit 1
+          fi
+          echo "name=$PKG_NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$PKG_VERSION" >> "$GITHUB_OUTPUT"
+          if [[ "$PKG_VERSION" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build VPM package zip
+        if: steps.pkg.outputs.has_pkg == 'true'
+        shell: bash
+        run: |
+          PKG_NAME="${{ steps.pkg.outputs.name }}"
+          PKG_VERSION="${{ steps.pkg.outputs.version }}"
+          mkdir -p dist
+          ZIP_NAME="${PKG_NAME}-${PKG_VERSION}.zip"
+          zip -r "dist/${ZIP_NAME}" . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "dist/*" \
+            -x "*.diff"
+
+      - name: Publish or update GitHub Release with zip and package.json
+        if: steps.pkg.outputs.has_pkg == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.version }}
+          name: v${{ steps.pkg.outputs.version }}
+          files: |
+            dist/*.zip
+            package.json
+          prerelease: ${{ steps.pkg.outputs.prerelease == 'true' }}
+          generate_release_notes: true
