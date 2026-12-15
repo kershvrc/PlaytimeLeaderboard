@@ -9,7 +9,9 @@
                        "VRC.SDKBase.Editor",
                        "VRC.Udon",
                        "UdonSharp.Runtime",
-                       "UdonSharp.Editor"
+                       "UdonSharp.Editor",
+                       "Unity.TextMeshPro",
+                       "VRC.Udon.Serialization.OdinSerializer"
                    ],
     "includePlatforms":  [
                              "Editor"

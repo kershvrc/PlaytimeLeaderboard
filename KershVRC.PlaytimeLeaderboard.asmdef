@@ -5,7 +5,9 @@
                        "VRC.SDK3",
                        "VRC.SDKBase",
                        "VRC.Udon",
-                       "UdonSharp.Runtime"
+                       "UdonSharp.Runtime",
+                       "Unity.TextMeshPro",
+                       "VRC.Udon.Serialization.OdinSerializer"
                    ],
     "includePlatforms":  [
 

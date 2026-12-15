@@ -3,7 +3,7 @@ name: Build VPM Package Release
 on:
   push:
     branches:
-      - main
+`      - main`n      - testing
       - testing
     paths-ignore:
       - ".github/workflows/vpm-release.yml"
