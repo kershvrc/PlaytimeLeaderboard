@@ -1,0 +1,29 @@
+{
+    "name":  "KershVRC.PlaytimeLeaderboard",
+    "rootNamespace":  "KershVRC.PlaytimeLeaderboard",
+    "references":  [
+                       "VRC.SDK3",
+                       "VRC.SDKBase",
+                       "VRC.Udon",
+                       "UdonSharp.Runtime"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}
