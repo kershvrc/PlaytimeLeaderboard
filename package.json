@@ -1,0 +1,15 @@
+{
+  "name": "com.kershvrc.playtimeleaderboard",
+  "displayName": "Playtime Leaderboard",
+  "version": "0.0.1",
+  "unity": "2022.3",
+  "description": "Playtime Leaderboard tool for VRChat.",
+  "url": "https://github.com/kershvrc/PlaytimeLeaderboard/releases/download/0.0.1/com.kershvrc.playtimeleaderboard-0.0.1.zip",
+  "author": {
+    "name": "kershvrc",
+    "url": "https://github.com/kershvrc"
+  },
+  "vpmDependencies": {
+    "com.vrchat.worlds": ">=3.5.0"
+  }
+}
