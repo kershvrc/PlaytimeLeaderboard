@@ -1,0 +1,22 @@
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+*~
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.userprefs
+
+# Unity cache (if opened as a full project)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
