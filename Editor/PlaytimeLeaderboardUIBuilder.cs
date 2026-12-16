@@ -36,7 +36,7 @@ public static class PlaytimeLeaderboardUIBuilder
     private static readonly Color ButtonHover = new Color(0.24f, 0.27f, 0.38f, 1f);
     private static readonly Color ButtonPressed = new Color(1f, 0.835f, 0.29f, 1f);
 
-    [MenuItem("Tools/Playtime Leaderboard/Create Leaderboard UI")]
+    [MenuItem("Tools/KershVRC/Playtime Leaderboard/Create Leaderboard UI")]
     public static void Create()
     {
         // ---------------------------------------------------------------- root canvas
